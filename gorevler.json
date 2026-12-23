@@ -1,0 +1,530 @@
+{
+  "proje": "FiveM RP Sunucusu · Yol Haritası",
+  "altBaslik": "EightbornV tarzı · QBox + ox_lib · Swanca · Whitelist · Donate",
+  "guncelleme": "2026-12-23",
+  "fazlar": [
+    {
+      "id": "f0",
+      "baslik": "Faz 0 — Kararlar & Temel Kurulum",
+      "aciklama": "Kod yazmadan önce netleştirilmesi gerekenler. Burası netleşmezse sonradan her scripti baştan değiştiririz.",
+      "renk": "#38bdf8",
+      "gorevler": [
+        {
+          "id": "f0-1",
+          "baslik": "Sunucu kimliğini belirle",
+          "detay": "Sunucu adı, logo, kısaltma, Discord sunucusu, RP evreninin adı (şehir/kurum isimleri), Hard RP mi yoksa relaxed mı, IC dil (Swanca mı Türkçe mi) kararı. EightbornV'den ilham alınır; özgün isim ve özgün içerik kullanılır, telifli script/kopya kullanılmaz.",
+          "oncelik": "yuksek",
+          "etiket": "Plan",
+          "durum": "doing",
+          "not": "Karar: IC dil = Swanca (kurgu), Hard RP. Sunucu adı / logo / Discord / evren isimleri kaldı."
+        },
+        {
+          "id": "f0-2",
+          "baslik": "Sunucu kurallarını (OOC / IC) yaz",
+          "detay": "OOC ve IC kurallar, ceza tablosu, CK/whitelist kuralları, sesli sohbet ve metin kullanım kuralları. Wiki'de yayınlanacak şekilde maddelendir.",
+          "oncelik": "yuksek",
+          "etiket": "Plan",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f0-3",
+          "baslik": "Sunucu hosting / VPS seç",
+          "detay": "200 slot hedefi için öneri: 8–16 vCPU, 32 GB RAM, NVMe SSD, Turkey/Europe lokasyon, 1 Gbps port. FiveM tek iş parçacığına duyarlı olduğu için yüksek tek çekirdek performansı önemli. Aylık bütçe ve sağlayıcı kararı.",
+          "oncelik": "yuksek",
+          "etiket": "Altyapı",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f0-4",
+          "baslik": "FiveM + txAdmin kurulumu",
+          "detay": "Artifact (recommended/latest), game build (3258 öneri), OneSync açık, txAdmin üzerinden otomatik restart, canlı konsol, oyuncu yönetimi. server.cfg temel güvenlik: rcon şifresi, ace izinleri, sv_maxclients.",
+          "oncelik": "yuksek",
+          "etiket": "Altyapı",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f0-5",
+          "baslik": "Framework kararı (tek framework)",
+          "detay": "QBox + ox_lib ekosistemi seçildi; tüm scriptler bu framework'e göre alınacak ve dönüştürülecek. Karışık framework (QBox + QBCore/ESX) kullanılmayacak; bu en sık hata ve performans kaybı kaynağıdır.",
+          "oncelik": "yuksek",
+          "etiket": "Altyapı",
+          "durum": "doing",
+          "not": "KARAR VERİLDİ: QBox + ox_lib · Sıradaki: kurulum (Faz 1)"
+        },
+        {
+          "id": "f0-6",
+          "baslik": "Çalışma klasörü & temizlik kuralı",
+          "detay": "resources/, backups/, tools/ ayrımı. Geçici Python/Node/indirme kalıntıları, zip'ler, log ve cache dosyaları için .gitignore + temizlik komutu. Sunucu dizininde üretim dışı dosya bırakılmaz; her iş sonunda geçici dosyalar silinir.",
+          "oncelik": "yuksek",
+          "etiket": "Düzen",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f0-7",
+          "baslik": "Script envanteri & lisans tablosu",
+          "detay": "İndirilecek her script için: adı, kaynak (cfx.re / Tebex / GitHub / özel), lisans anahtarı, sürüm, Türkçeleştirme durumu, performans notu. Ücretsiz/güvenilir kaynak tercih et, virüslü veya şifreli/obfuscate script kullanma.",
+          "oncelik": "yuksek",
+          "etiket": "Düzen",
+          "durum": "doing",
+          "not": "1. parti tamam: 24 resource indirildi, pack/docs/script-envanteri.md oluşturuldu."
+        },
+        {
+          "id": "f0-8",
+          "baslik": "Bu yol haritasını kalıcı yayınla",
+          "detay": "GitHub Pages ile yayınla; hem mobilden hem PC'den aç ve ekiple paylaş. Adımlar README.md içinde. Yayın sonrası gorevler.json üzerinden ekipçe güncelle.",
+          "oncelik": "yuksek",
+          "etiket": "Web",
+          "durum": "doing",
+          "not": "KARAR: GitHub Pages · Senin GitHub hesabınla repo açıp 2 dosyayı yüklememiz kaldı."
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "baslik": "Faz 1 — Core Scriptler & Veritabanı",
+      "aciklama": "Sunucunun omurgası: karakter, envanter, ses, araç, hedefleme, veritabanı.",
+      "renk": "#a78bfa",
+      "gorevler": [
+        {
+          "id": "f1-1",
+          "baslik": "MariaDB / MySQL + oxmysql",
+          "detay": "Veritabanı kurulumu, kullanıcı ve yetki, yavaş sorgu logu, indeksler, günlük otomatik yedek. Tüm scriptler aynı DB şemasına bağlanır.",
+          "oncelik": "yuksek",
+          "etiket": "Core",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f1-2",
+          "baslik": "ox_lib + qb-core / QBox",
+          "detay": "Framework çekirdeği, ox_lib notify/menu/target/progressbar, callback ve locale altyapısı. Başlangıç sırası server.cfg içinde doğru tanımlanır.",
+          "oncelik": "yuksek",
+          "etiket": "Core",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f1-3",
+          "baslik": "Çoklu karakter + spawn + görünüm",
+          "detay": "qb-multicharacter / qb-spawn, fivem-appearance (kıyafet, saç, dövme), karakter slot sayısı ve silme/transfer kuralları.",
+          "oncelik": "yuksek",
+          "etiket": "Core",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f1-4",
+          "baslik": "Yakınlık sesli sohbet + telsiz",
+          "detay": "pma-voice: yakınlık mesafesi, telefon/telsiz kanalları, 3D ses, ölü/RC kanalları, mikrofon testi. EightbornV deneyimi için en kritik sistemlerden biri.",
+          "oncelik": "yuksek",
+          "etiket": "Ses",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f1-5",
+          "baslik": "Envanter + target + sohbet",
+          "detay": "ox_inventory (ağırlık, çanta, para, eşya görselleri), ox_target, chat (ometer/ayarlar), /id, /b, /s, /ooc komutları.",
+          "oncelik": "yuksek",
+          "etiket": "Core",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f1-6",
+          "baslik": "Araç sistemi: garaj, anahtar, yakıt, hasar",
+          "detay": "qb-garages / ox_garages, vehiclekeys, yakıt, hasar ve tamir, plaka formatı, araç sahipliği ve sigorta mantığı.",
+          "oncelik": "yuksek",
+          "etiket": "Araç",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f1-7",
+          "baslik": "Telefon & dispatch (polis/sağlık)",
+          "detay": "Oyun içi telefon (SMS, arama, notlar, uygulamalar), ps-dispatch / qb-dispatch ile 911/112 bildirimleri ve harita konum paylaşımı.",
+          "oncelik": "orta",
+          "etiket": "Core",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f1-8",
+          "baslik": "Özel iç mekânlar (MLO) & MLO yönetimi",
+          "detay": "İşletmeler, daireler, polis/sağlık binaları, mekanik atölyesi, bar, kulüp. Iplom/MLO performansına dikkat, yüksek poligonlu iç mekânları sınırla.",
+          "oncelik": "orta",
+          "etiket": "Dünya",
+          "durum": "todo",
+          "not": ""
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "baslik": "Faz 2 — Türkçeleştirme & Full Fix",
+      "aciklama": "İndirilen yabancı scriptleri Türkçe, hatasız ve optimize hale getirme süreci.",
+      "renk": "#f472b6",
+      "gorevler": [
+        {
+          "id": "f2-1",
+          "baslik": "Tüm metinleri Türkçeleştir (UI, notify, menü, prompt)",
+          "detay": "config.lua, locales/*.json, html/js içindeki tüm İngilizce metinler; gramer ve IC/OOC tonu tutarlı. Kısaltmalar ve komut adları sadeleştirilir. Swanca kuralı: IC metinlerde gerçek marka/yer adı kullanılmaz, kurgu karşılıkları üretilir.",
+          "oncelik": "yuksek",
+          "etiket": "Türkçe",
+          "durum": "doing",
+          "not": "1. parti: resmi tr.json'lar aktif, jobs.lua ve tuş açıklamaları çevrildi, scully_emotemenu için 77 anahtarlı tr.json yazıldı. Eksik: qbx_spawn, qbx_scoreboard, qbx_chat_theme, loadscreen."
+        },
+        {
+          "id": "f2-2",
+          "baslik": "Bağımlılık & sürüm çakışmalarını gider",
+          "detay": "Aynı işi yapan iki scripti ayıkla, ox_lib / qb-lib karışımını normalize et, eski export çağrılarını güncelle, eksik dependency listesini tamamla.",
+          "oncelik": "yuksek",
+          "etiket": "Fix",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f2-3",
+          "baslik": "F8 / sunucu konsolu hata temizliği",
+          "detay": "Sıfır kırmızı hata, sıfır nil index, sıfır missing file/image, SQL hatası ve callback timeout hedefi. Her script tek tek bağlanıp test edilir.",
+          "oncelik": "yuksek",
+          "etiket": "Fix",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f2-4",
+          "baslik": "Performans optimizasyonu (tick & stream)",
+          "detay": "Wait(0) döngülerini Wait(200–1000) veya event-driven yapıya çevir, uzak oyuncu/araç için mesafe kontrolü, state bag kullanımı, gereksiz ClientRPC ve SQL sorgularını azalt, büyük yükleyicileri (yayın/doğa) sınırla.",
+          "oncelik": "yuksek",
+          "etiket": "Optimize",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f2-5",
+          "baslik": "resmon & kaynak profilleme",
+          "detay": "resmon 1 ile client, server.cfg ile server tarafı ölçüm; ilk 10 en pahalı resource listelenir ve iyileştirilir. Hedef: 200 slotta stabil 40–50 FPS.",
+          "oncelik": "yuksek",
+          "etiket": "Optimize",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f2-6",
+          "baslik": "Yük ve stres testi",
+          "detay": "Ekip ile 10 → 30 → 60 → 100 eşzamanlı oyuncu testi; çarpışma, araç kalabalığı, mülakat saatinde yoğunluk senaryosu; RAM/CPU/FPS kaydı.",
+          "oncelik": "orta",
+          "etiket": "Test",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f2-7",
+          "baslik": "Geçici dosya & kalıntı temizliği",
+          "detay": "İndirilen zip'ler, python/node geçici dosyaları, __pycache__, .tmp, eski yedek ve unused resource klasörleri temizlenir. Sunucu dizini sadece çalışan dosyaları içerir.",
+          "oncelik": "yuksek",
+          "etiket": "Düzen",
+          "durum": "todo",
+          "not": ""
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "baslik": "Faz 3 — Whitelist & Başvuru Sistemi",
+      "aciklama": "Ücretsiz Google Form + Sheets ile başvuru, ekip takibi ve oyuna giriş kontrolü.",
+      "renk": "#34d399",
+      "gorevler": [
+        {
+          "id": "f3-1",
+          "baslik": "Google Form başvuru formunu oluştur",
+          "detay": "Ücretsiz ve kalıcı: Discord kullanıcı adı, FiveM license, karakter ad/soyad, yaş ve hikâye, RP deneyimi, mikrofon/sesli görüşme onayı, kuralları okudum onayı, başvuru dönemi. Zorunlu alanlar ve açıklayıcı metinler Türkçe.",
+          "oncelik": "yuksek",
+          "etiket": "Whitelist",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f3-2",
+          "baslik": "Google Sheets takip tablosunu bağla",
+          "detay": "Form yanıtları otomatik Sheets'e aksın. Sütunlar: Tarih, Discord, License, Karakter, Durum (Bekliyor / İnceleniyor / Mülakat / Kabul / Red), Yetkili, Not, Mülakat Tarihi. Renkli durum kodlaması + filtre.",
+          "oncelik": "yuksek",
+          "etiket": "Whitelist",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f3-3",
+          "baslik": "Yetkili ekip erişimini ayarla",
+          "detay": "Form/Sheets yalnızca sen ve yetkili ekip hesaplarıyla paylaşılır; yanıtları herkese açık link ile paylaşma. Discord'da başvuru yetkilisi rolü ve özel kanal oluştur.",
+          "oncelik": "yuksek",
+          "etiket": "Güvenlik",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f3-4",
+          "baslik": "Sesli mülakat akışını kur",
+          "detay": "Discord mülakat kanalı, randevu/duyuru şablonu, değerlendirme kriterleri (RP bilgisi, iletişim, kurallara uyum), kabul/red bildirim metinleri.",
+          "oncelik": "yuksek",
+          "etiket": "Whitelist",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f3-5",
+          "baslik": "Oyun içi whitelist kontrolü",
+          "detay": "Kabul edilen FiveM license / Discord ID ile whitelist listesine ekleme; playerConnecting aşamasında kontrol; yetkili paneliyle ekleme/çıkarma ve kabul sonrası otomatik Discord rolü.",
+          "oncelik": "yuksek",
+          "etiket": "Whitelist",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f3-6",
+          "baslik": "Başvuru duyuru & sonuç şablonları",
+          "detay": "Başvuruların açıldığı/kapandığı, mülakat daveti, kabul ve red mesajları için hazır Discord duyuru şablonları; dönemsel başvuru takvimi.",
+          "oncelik": "orta",
+          "etiket": "Topluluk",
+          "durum": "todo",
+          "not": ""
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "baslik": "Faz 4 — Modern UI, ME/DO & Kısayollar",
+      "aciklama": "Göz yormayan, sade, tutarlı arayüzler ve karakter üstünde okunabilir ME/DO gösterimi.",
+      "renk": "#fbbf24",
+      "gorevler": [
+        {
+          "id": "f4-1",
+          "baslik": "Karakter başı üstünde ME / DO gösterimi",
+          "detay": "3D dünya üstü yazı veya ekran projeksiyonu; mesafeye göre yumuşak fade, uzun metinde satır sarma, arka plan kartı ve yüksek kontrast. /me ve /do aynı anda okunabilir; OOC veya uzak oyuncular için kapatılabilir.",
+          "oncelik": "yuksek",
+          "etiket": "ME/DO",
+          "durum": "doing",
+          "not": "rp_ui yazıldı: şeffaf cam ME/DO baloncuları, NUI dünya projeksiyonu, ME 35m / DO 45m, 9 sn, mesafe fade, en fazla 12 kart, 10 Hz güncelleme. Canlı test bekliyor."
+        },
+        {
+          "id": "f4-2",
+          "baslik": "ME / DO kimlik ve log arayüzü",
+          "detay": "Kim / ne zaman /me veya /do attı — sade bir Disc veya yan panel listesiyle görülebilir (oyuncu ID + karakter adı + saat + metin). Yetkililer için son 100 ME/DO logu ve Discord webhook kaydı.",
+          "oncelik": "yuksek",
+          "etiket": "ME/DO",
+          "durum": "doing",
+          "not": "rp_ui: F3 geçmiş paneli (60 kayıt, aramalı) + isteğe bağlı Discord webhook (config.lua) hazır."
+        },
+        {
+          "id": "f4-3",
+          "baslik": "Sadeleştirilmiş kısayol seti",
+          "detay": "Tek tuşla erişim: ME/DO, emote menüsü, /near, /id, /b, /s, /ooc, araç kilidi, telefon, envanter, qb-target. F1–F12 veya radyal menü; çakışan tuşları ayıkla, HUD'da küçük tuş ipuçları göster.",
+          "oncelik": "yuksek",
+          "etiket": "Kısayol",
+          "durum": "doing",
+          "not": "F1 menüsü + /me /do giriş kutusu hazır; F4 satın alınacak HUD'a bırakıldı. Tüm tuş çakışmaları giderildi (envanterde tablo var). Telefon/araç kilidi 2. partide bağlanacak."
+        },
+        {
+          "id": "f4-4",
+          "baslik": "Modern HUD & tasarım sistemi",
+          "detay": "HUD satın alınacak (kendi rp_ui HUD'umuzu yapmıyoruz). Satın alınan HUD'un renk paleti, fontu ve tuşları rp_ui ile uyumlu hale getirilecek; F4 tuşu ve ekranın sol alt köşesi ona ayrıldı.",
+          "oncelik": "yuksek",
+          "etiket": "UI",
+          "durum": "todo",
+          "not": "KARAR: HUD satın alınacak · rp_ui içinden HUD kaldırıldı."
+        },
+        {
+          "id": "f4-5",
+          "baslik": "Türkçe emote & animasyon menüsü",
+          "detay": "Kategorilere ayrılmış, aramalı, favorili, önizlemeli; /e komutuyla hızlı kullanım. RP akışını bozmayan animasyonlar seçilir.",
+          "oncelik": "orta",
+          "etiket": "UI",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f4-6",
+          "baslik": "Yetkili / admin paneli",
+          "detay": "Oyuncu listesi, /me /do geçmişi, teleport, araç getir, ceza/kick/ban, whitelist işlemleri — modern ve sade arayüz, tüm işlemler loglanır.",
+          "oncelik": "orta",
+          "etiket": "UI",
+          "durum": "todo",
+          "not": ""
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "baslik": "Faz 5 — İşletmeler, Meslekler & Donate",
+      "aciklama": "Oyun içi ekonomi, satın alınabilir işletmeler ve donate araç/paket teslimatı.",
+      "renk": "#60a5fa",
+      "gorevler": [
+        {
+          "id": "f5-1",
+          "baslik": "Ekonomi dengesini ayarla",
+          "detay": "Başlangıç parası, maaşlar, ürün fiyatları, araç/işletme fiyatları, banka/fatura/vergi, para transferi limitleri. Enflasyonu önleyecek para çıkışları.",
+          "oncelik": "yuksek",
+          "etiket": "Ekonomi",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f5-2",
+          "baslik": "İşletme satın alma & yönetim paneli",
+          "detay": "İşletme listesi (bar, restoran, mekanik, taksi, otel, kulüp, market...), satın alma, kasa, çalışan işe alma/çıkarma, maaş, ruhsat, satış/devir. Sahip ve çalışan arayüzleri Türkçe.",
+          "oncelik": "yuksek",
+          "etiket": "İşletme",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f5-3",
+          "baslik": "Sivil meslekler & görevler",
+          "detay": "Mekanik, taksi, tır/kargo, balıkçı, madenci, doktor, polis, itfaiye, barmen, haberci. Görev ödülleri ve meslek menüsü Türkçe/ui uyumlu.",
+          "oncelik": "orta",
+          "etiket": "Meslek",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f5-4",
+          "baslik": "Mekanik & modifiye sistemi",
+          "detay": "Araç tamiri, parça değişimi, boya, modifiye, performans parçaları, fiyat tablosu ve işletmeyle bağlantılı atölye yönetimi.",
+          "oncelik": "orta",
+          "etiket": "Mekanik",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f5-5",
+          "baslik": "Tebex mağaza kurulumu (ücretsiz başlangıç)",
+          "detay": "Tebex hesabı, paketler (donate araç, donate işletme, özel plaka, kıyafet, VIP/Discord rolü), FiveM API bağlantısı ile otomatik teslimat ve Discord sipariş bildirimi.",
+          "oncelik": "yuksek",
+          "etiket": "Donate",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f5-6",
+          "baslik": "Donate araç & işletme teslim sistemi",
+          "detay": "Sipariş → oyuncu eşleştirme (Discord/FiveM license) → oyuncuya teslim komutu/paneli → garaj ve işletmeye kayıt → çift teslimatı engelleyen log. İade/iptal prosedürü.",
+          "oncelik": "yuksek",
+          "etiket": "Donate",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f5-7",
+          "baslik": "Donate araç havuzu & denge kontrolü",
+          "detay": "Özel araç listesi, performans sınırı (RP dengesi), plaka/kıyafet kuralları, pahalı araçların ekonomiye etkisi ve aylık güncelleme planı.",
+          "oncelik": "orta",
+          "etiket": "Donate",
+          "durum": "todo",
+          "not": ""
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "baslik": "Faz 6 — Güvenlik, Yedekleme & Açılış",
+      "aciklama": "Sunucuyu canlıya almadan önce son kontrol ve koruma katmanları.",
+      "renk": "#f87171",
+      "gorevler": [
+        {
+          "id": "f6-1",
+          "baslik": "Anti-cheat & ACE izinleri",
+          "detay": "Sunucu tarafı hız/teleport/menü kontrolü, şüpheli etkinlik logu, admin ACE grupları, rcon ve txAdmin erişimi 2FA ve güçlü şifrelerle korunur.",
+          "oncelik": "yuksek",
+          "etiket": "Güvenlik",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f6-2",
+          "baslik": "Otomatik yedekleme",
+          "detay": "Veritabanı + sunucu dosyaları günlük/6 saatlik yedek, en az 7 gün saklama, yedeklerin uzak konuma kopyalanması ve geri yükleme tatbikatı.",
+          "oncelik": "yuksek",
+          "etiket": "Güvenlik",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f6-3",
+          "baslik": "Discord botu & webhook entegrasyonları",
+          "detay": "Başvuru bildirimi, donate siparişi, admin ceza/ME-DO log webhook'ları, sunucu durum/oyuncu sayısı, duyuru kanalı.",
+          "oncelik": "orta",
+          "etiket": "Entegrasyon",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f6-4",
+          "baslik": "server.cfg & CFX.re liste ayarları",
+          "detay": "Başlangıç sırası, OneSync, sv_maxclients 200, optimize edilmiş stream ayarları, sunucu adı/banner, connect linki, CFX.re sunucu listesine onay.",
+          "oncelik": "yuksek",
+          "etiket": "Altyapı",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f6-5",
+          "baslik": "Ekip beta testi (1 gün)",
+          "detay": "Yetkili ekip ile tüm akışın uçtan uca testi: giriş → whitelist → karakter → ME/DO → araç → işletme → donate teslimatı → mülakat → restart sonrası kalıcılık.",
+          "oncelik": "yuksek",
+          "etiket": "Test",
+          "durum": "todo",
+          "not": ""
+        },
+        {
+          "id": "f6-6",
+          "baslik": "Whitelist başvurularını aç & lansman",
+          "detay": "Google Form linkini duyur, Discord duyurusu, ilk mülakat günleri, açılış sonrası 72 saat aktif izleme ve hızlı fix ekibi.",
+          "oncelik": "yuksek",
+          "etiket": "Lansman",
+          "durum": "todo",
+          "not": ""
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "baslik": "Faz 7 — EN SON: Web Sitesi",
+      "aciklama": "Sunucu bitti ve sen 'web siteyi yapalım' dediğinde başlanacak. Şimdi dokunmuyoruz.",
+      "renk": "#94a3b8",
+      "gorevler": [
+        {
+          "id": "f7-1",
+          "baslik": "Web sitesi tasarımı & domain",
+          "detay": "Modern, mobil uyumlu, sunucu kimliğiyle tutarlı tasarım; ücretsiz ve kalıcı host (Cloudflare Pages / GitHub Pages / Netlify) + alan adı bağlama.",
+          "oncelik": "orta",
+          "etiket": "Web",
+          "durum": "todo",
+          "not": "Sunucu bitince başlanacak"
+        },
+        {
+          "id": "f7-2",
+          "baslik": "Araç / mekanik / işletme satın alma sayfası",
+          "detay": "Katalog, fiyatlandırma, Tebex ödeme bağlantısı, oyun içi teslimat takibi, kullanıcı hesabı/eşleştirme.",
+          "oncelik": "yuksek",
+          "etiket": "Web",
+          "durum": "todo",
+          "not": "Sunucu bitince başlanacak"
+        },
+        {
+          "id": "f7-3",
+          "baslik": "Başvuru & durum sorgulama + kurallar/wiki",
+          "detay": "Google Form yönlendirmesi, başvuru durumu sorgulama, OOC/IC kurallar sayfası, duyurular, canlı oyuncu sayısı ve connect butonu.",
+          "oncelik": "orta",
+          "etiket": "Web",
+          "durum": "todo",
+          "not": "Sunucu bitince başlanacak"
+        }
+      ]
+    }
+  ]
+}
